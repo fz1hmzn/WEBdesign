@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Membership Registration | Hornbill Martial Arts Academy</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">HORNBILL MARTIAL ARTS ACADEMY</div>
+
+        <button class="menu-toggle" id="menu-toggle"
+                aria-label="Toggle navigation">
+            ☰
+        </button>
+
+        <nav id="nav-menu">
+            <a href="index.html">Home</a>
+            <a href="menu.html">Programs</a>
+            <a href="register.html">Registration</a>
+        </nav>
+    </header>
+
+    <main class="registration-section">
+
+        <h1>MEMBERSHIP REGISTRATION</h1>
+
+        <p>Join Hornbill Martial Arts Academy today!</p>
+
+        <!-- REGISTRATION FORM -->
+        <form id="register-form">
+
+            <div class="form-group">
+                <label for="fullname">Full Name</label>
+                <input type="text" id="fullname"
+                       name="fullname"
+                       placeholder="Enter your full name"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone"
+                       name="phone"
+                       placeholder="Enter your phone number"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label for="program">Select Program</label>
+
+                <select id="program" name="program" required>
+                    <option value="">Choose a program</option>
+                    <option value="Boxing">Boxing</option>
+                    <option value="Kick Boxing">Kick Boxing</option>
+                    <option value="Muay Thai">Muay Thai</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Registration Type</label>
+
+                <div class="radio-group">
+                    <label>
+                        <input type="radio"
+                               name="registrationType"
+                               value="New Member" checked>
+                        New Member
+                    </label>
+
+                    <label>
+                        <input type="radio"
+                               name="registrationType"
+                               value="Renewal">
+                        Renewal
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="experience">Experience Level</label>
+
+                <select id="experience" name="experience" required>
+                    <option value="">Select your experience</option>
+                    <option value="Beginner">Beginner</option>
+                    <option value="Intermediate">Intermediate</option>
+                    <option value="Advanced">Advanced</option>
+                </select>
+            </div>
+
+            <div class="price-details">
+
+                <h2>Select Membership Plan</h2>
+
+                <div class="radio-group">
+
+                    <label>
+                        <input type="radio"
+                               name="membership"
+                               value="Monthly Membership"
+                               required>
+                        Monthly Membership - RM50
+                    </label>
+
+                    <label>
+                        <input type="radio"
+                               name="membership"
+                               value="Unlimited All Membership">
+                        Unlimited All Membership - RM180
+                    </label>
+
+                </div>
+
+                <p>One-Time Registration Fee: RM50</p>
+
+                <hr>
+
+                <p>
+                    <strong>
+                        Note: Registration fee is charged separately.
+                    </strong>
+                </p>
+
+            </div>
+
+            <button type="submit" class="submit-btn">
+                Proceed to Payment
+            </button>
+
+        </form>
+
+    </main>
+
+    <footer>
+        <p>
+            &copy; 2026 Hornbill Martial Arts Academy.
+            All Rights Reserved.
+        </p>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/register.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,225 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Payment Confirmation | Hornbill Martial Arts Academy</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+
+        <div class="logo">HORNBILL MMA</div>
+
+        <button class="menu-toggle" id="menu-toggle"
+                aria-label="Toggle navigation">
+            ☰
+        </button>
+
+        <nav id="nav-menu">
+            <a href="index.html">Home</a>
+            <a href="menu.html">Programs</a>
+            <a href="register.html">Registration</a>
+        </nav>
+
+    </header>
+
+    <main>
+
+        <!-- PAYMENT CONFIRMATION -->
+        <section id="confirmation">
+
+            <!-- SUCCESS ICON -->
+            <div class="success-icon">
+                &#10003;
+            </div>
+
+            <h1>REGISTRATION SUCCESSFUL!</h1>
+
+            <p>Thank you for registering with Hornbill MMA.</p>
+
+            <!-- CUSTOMER DETAILS -->
+            <div class="payment-details">
+
+                <h2>REGISTRATION DETAILS</h2>
+
+                <p>
+                    <strong>Full Name:</strong>
+                    <span id="customer-name"></span>
+                </p>
+
+                <p>
+                    <strong>Phone Number:</strong>
+                    <span id="customer-phone"></span>
+                </p>
+
+                <p>
+                    <strong>Program:</strong>
+                    <span id="customer-program"></span>
+                </p>
+
+                <p>
+                    <strong>Registration Type:</strong>
+                    <span id="customer-type"></span>
+                </p>
+
+                <p>
+                    <strong>Experience:</strong>
+                    <span id="customer-experience"></span>
+                </p>
+
+                <hr>
+
+                <h2>PAYMENT SUMMARY</h2>
+
+                <p>
+                    <strong>Membership:</strong>
+                    <span id="membership-name"></span>
+                </p>
+
+                <p>
+                    <strong>Membership Fee:</strong>
+                    <span id="membership-price"></span>
+                </p>
+
+                <p>
+                    <strong>Registration Fee:</strong>
+                    <span id="registration-price"></span>
+                </p>
+
+                <p>
+                    <strong>Payment Method:</strong>
+                    <span id="payment-method"></span>
+                </p>
+
+                <hr>
+
+                <div class="total">
+                    <strong>TOTAL:</strong>
+                    <strong id="total-price"></strong>
+                </div>
+
+                <p>
+                    <strong>Payment Status:</strong>
+                    <span id="payment-status"></span>
+                </p>
+
+            </div>
+
+            <!-- APPRECIATION MESSAGE -->
+            <div class="thankyou-message">
+
+                <h2>THANK YOU FOR JOINING US!</h2>
+
+                <p>
+                    We sincerely appreciate your interest in
+                    Hornbill Martial Arts Academy.
+                </p>
+
+                <p>
+                    We look forward to welcoming you and helping
+                    you achieve your martial arts goals.
+                </p>
+
+            </div>
+
+            <a href="index.html" class="btn">
+                Back to Home
+            </a>
+
+        </section>
+
+        <!-- OPENING HOURS -->
+        <aside id="hours">
+
+            <h2>OPENING HOURS</h2>
+
+            <p>Daily: 6:30am to 2:00pm</p>
+            <p>Lot 287, Jalan Example</p>
+            <p>Kuching</p>
+            <p>+60 10 234567</p>
+
+        </aside>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+
+        <p>
+            &copy; 2026 Hornbill Martial Arts Academy.
+            All Rights Reserved.
+        </p>
+
+    </footer>
+
+    <script src="js/main.js"></script>
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function() {
+
+            // GET PAYMENT INFORMATION
+            const savedPayment = sessionStorage.getItem("paymentDetails");
+
+            // CHECK PAYMENT INFORMATION
+            if (!savedPayment) {
+
+                alert("Payment information not found. Please register first.");
+
+                window.location.href = "register.html";
+
+                return;
+            }
+
+            const payment = JSON.parse(savedPayment);
+
+            // DISPLAY CUSTOMER INFORMATION
+            document.getElementById("customer-name").textContent =
+                payment.fullname;
+
+            document.getElementById("customer-phone").textContent =
+                payment.phone;
+
+            document.getElementById("customer-program").textContent =
+                payment.program;
+
+            document.getElementById("customer-type").textContent =
+                payment.registrationType;
+
+            document.getElementById("customer-experience").textContent =
+                payment.experience;
+
+            // DISPLAY MEMBERSHIP INFORMATION
+            document.getElementById("membership-name").textContent =
+                payment.membership;
+
+            document.getElementById("membership-price").textContent =
+                "RM" + payment.membershipFee;
+
+            // DISPLAY PAYMENT INFORMATION
+            document.getElementById("registration-price").textContent =
+                "RM" + payment.registrationFee;
+
+            document.getElementById("payment-method").textContent =
+                payment.paymentMethod;
+
+            document.getElementById("total-price").textContent =
+                "RM" + payment.total;
+
+            document.getElementById("payment-status").textContent =
+                payment.paymentStatus;
+
+        });
+
+    </script>
+
+</body>
+</html>
